@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algemene voorwaarden — Hertleer Automotive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15171b;
+    --bg-elevated:#1b1e23;
+    --surface:#21252b;
+    --surface-hover:#272c33;
+    --border:#33383f;
+    --border-soft:#2a2e34;
+    --text:#f3f1ea;
+    --text-muted:#9ba0a8;
+    --text-faint:#6b7078;
+    --accent:#f2a71b;
+    --accent-dim:#b9800f;
+    --accent-soft:rgba(242,167,27,0.12);
+    --danger:#d9553f;
+    --radius:2px;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:0.01em;line-height:1.08;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);display:inline-block;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  /* ===== TOPBAR ===== */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:70;height:38px;
+    background:var(--bg-elevated);border-bottom:1px solid var(--border-soft);
+    display:flex;align-items:center;justify-content:flex-end;gap:24px;
+    padding:0 28px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-muted);
+  }
+  .topbar-item{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);transition:color .15s;}
+  .topbar-item:hover{color:var(--accent);}
+  .topbar-item .ic{color:var(--accent);font-size:12px;line-height:1;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:38px;left:0;right:0;z-index:60;
+    background:rgba(21,23,27,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .header-inner{
+    max-width:var(--max);margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .logo{
+    display:flex;flex-direction:column;line-height:1;
+  }
+  .logo .name{font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;letter-spacing:0.02em;}
+  .logo .sub{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.16em;color:var(--text-faint);margin-top:4px;}
+  nav.main-nav{display:flex;align-items:center;gap:30px;}
+  nav.main-nav a{
+    font-size:14px;color:var(--text-muted);transition:color .15s;
+    position:relative;
+  }
+  nav.main-nav a:hover{color:var(--text);}
+  .header-right{display:flex;align-items:center;gap:14px;}
+
+  .lang-switch{position:relative;}
+  .lang-btn{
+    display:flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--border);
+    color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;
+    padding:8px 12px;cursor:pointer;border-radius:var(--radius);
+  }
+  .lang-btn:hover{background:var(--surface-hover);}
+  .lang-btn .chev{font-size:9px;color:var(--text-faint);}
+  .lang-menu{
+    position:absolute;top:calc(100% + 8px);right:0;
+    background:var(--bg-elevated);border:1px solid var(--border);
+    min-width:170px;border-radius:var(--radius);
+    box-shadow:0 12px 32px rgba(0,0,0,0.45);
+    display:none;overflow:hidden;
+  }
+  .lang-menu.open{display:block;}
+  .lang-menu button{
+    width:100%;text-align:left;padding:11px 14px;background:none;border:none;color:var(--text-muted);
+    font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  }
+  .lang-menu button:hover{background:var(--surface);color:var(--text);}
+  .lang-menu button .code{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);}
+  .lang-menu button[aria-current="true"]{color:var(--accent);}
+
+  .btn-primary{
+    background:var(--accent);color:#181a1e;font-weight:600;font-size:14px;
+    padding:11px 20px;border:none;border-radius:var(--radius);cursor:pointer;
+    transition:background .15s;
+  }
+  .btn-primary:hover{background:#ffb733;}
+  .btn-ghost{
+    background:transparent;color:var(--text);border:1px solid var(--border);
+    padding:10px 19px;border-radius:var(--radius);cursor:pointer;font-size:14px;
+    transition:border-color .15s,color .15s;
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:9px 11px;border-radius:var(--radius);cursor:pointer;font-size:16px;line-height:1;}
+  .menu-toggle:hover{border-color:var(--accent);color:var(--accent);}
+  .mobile-nav{display:none;}
+  .mobile-nav[hidden]{display:none;}
+
+  /* ===== LANGUAGE MODAL ===== */
+  .lang-modal-overlay{
+    position:fixed;inset:0;background:rgba(10,11,13,0.82);
+    display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .lang-modal-overlay[hidden]{display:none;}
+  .lang-modal{
+    background:var(--bg-elevated);border:1px solid var(--border);
+    max-width:420px;width:100%;padding:36px 32px 32px;border-radius:var(--radius);
+    position:relative;
+  }
+  .stamp{
+    position:absolute;top:-22px;right:-14px;
+    width:74px;height:74px;border:2px dashed var(--accent);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;transform:rotate(-9deg);
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);text-align:center;
+    line-height:1.25;letter-spacing:0.03em;background:var(--bg-elevated);
+  }
+  .lang-modal h3{font-size:24px;margin-bottom:10px;}
+  .lang-modal p{color:var(--text-muted);font-size:14px;margin-bottom:24px;}
+  .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+  .lang-option{
+    border:1px solid var(--border);background:var(--surface);color:var(--text);
+    padding:14px 12px;border-radius:var(--radius);cursor:pointer;text-align:left;
+    transition:border-color .15s,background .15s;
+  }
+  .lang-option:hover{border-color:var(--accent);background:var(--surface-hover);}
+  .lang-option .lname{font-size:14px;font-weight:600;display:block;}
+  .lang-option .lcode{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);}
+  .lang-modal .btn-primary{width:100%;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:flex-end;
+    background:linear-gradient(180deg,rgba(15,16,19,0.55) 0%,rgba(15,16,19,0.7) 55%,var(--bg) 100%),
+      url('https://www.hertleerautomotive.be/hertleer-hero-defecten.png') center/cover no-repeat;
+    padding:178px 0 64px;
+  }
+  .hero-inner{max-width:var(--max);margin:0 auto;padding:0 28px;width:100%;}
+  .hero h1{font-size:clamp(38px,6vw,68px);max-width:760px;margin-bottom:22px;}
+  .hero-cta-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px;}
+  .hero-sub{color:var(--text-muted);font-size:16px;max-width:520px;margin-bottom:30px;}
+  .stat-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .stat-chip{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(33,37,43,0.7);border:1px solid var(--border);
+    padding:9px 14px;border-radius:var(--radius);font-size:13px;color:var(--text-muted);
+    font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;
+  }
+  .stat-chip::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0;}
+
+  /* ===== SECTIONS ===== */
+  section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px;}
+  .section-head p{color:var(--text-muted);font-size:16px;}
+
+  /* services */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-soft);border:1px solid var(--border-soft);}
+  .service-card{background:var(--bg);padding:32px 28px;display:flex;flex-direction:column;gap:14px;transition:background .15s;}
+  .service-card:hover{background:var(--bg-elevated);}
+  .wo-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.08em;border:1px solid var(--accent-dim);display:inline-block;padding:3px 8px;border-radius:var(--radius);width:fit-content;}
+  .service-card h3{font-size:19px;}
+  .service-card p{color:var(--text-muted);font-size:14px;flex-grow:1;}
+  .service-card .more{font-size:13px;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:4px;}
+  .service-card .more::after{content:"→";transition:transform .15s;}
+  .service-card:hover .more::after{transform:translateX(3px);}
+
+  /* coming soon */
+  .cs-topline{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:44px;}
+  .cs-links{display:flex;gap:12px;}
+  .cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .cs-card{position:relative;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);}
+  .cs-card .img-wrap{position:relative;height:190px;overflow:hidden;background:var(--bg-elevated);}
+  .cs-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(30%) brightness(0.75);}
+  .badge-cs{
+    position:absolute;top:12px;left:12px;background:var(--danger);color:#fff;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;padding:5px 9px;border-radius:var(--radius);
+  }
+  .cs-card .body{padding:20px;}
+  .cs-card h4{font-size:17px;margin-bottom:6px;}
+  .cs-card .infoline{color:var(--text-faint);font-size:13px;}
+  .cs-footer-note{margin-top:30px;color:var(--text-muted);font-size:14px;}
+  .cs-footer-note a{color:var(--accent);font-weight:600;}
+
+  /* about */
+  .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .about-copy p{color:var(--text-muted);font-size:16px;margin-bottom:18px;}
+  .about-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+  .tag{border:1px solid var(--border);padding:7px 13px;border-radius:var(--radius);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:0.04em;}
+  .about-visual{
+    aspect-ratio:4/5;background:url('https://www.hertleerautomotive.be/service-garage.png') center/cover no-repeat;
+    border:1px solid var(--border);position:relative;
+  }
+  .about-visual .stamp{top:auto;bottom:-22px;left:-14px;right:auto;}
+
+  /* contact */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;}
+  .contact-info h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:32px;}
+  .contact-block{border-top:1px dashed var(--border);padding:18px 0;}
+  .contact-block:first-of-type{border-top:none;padding-top:0;}
+  .contact-block .label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--text-faint);text-transform:uppercase;margin-bottom:8px;}
+  .contact-block .value{font-size:17px;font-weight:600;margin-bottom:4px;}
+  .contact-block .hint{color:var(--text-muted);font-size:13px;}
+  .contact-block .value a{color:var(--text);}
+  .contact-block .value a:hover{color:var(--accent);}
+  .contact-block .hint a:hover{color:var(--accent);}
+
+  .contact-form{background:var(--surface);border:1px solid var(--border);padding:32px;border-radius:var(--radius);}
+  .contact-form h3{font-size:20px;margin-bottom:22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12px;color:var(--text-faint);margin-bottom:6px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;}
+  .field input,.field textarea{
+    width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);
+    padding:12px 14px;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--accent);outline:none;}
+  .field textarea{resize:vertical;min-height:100px;}
+  .contact-form .btn-primary{width:100%;margin-top:6px;}
+
+  /* footer */
+  footer{border-top:1px solid var(--border-soft);padding:56px 0 28px;background:var(--bg-elevated);}
+  .footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:40px;}
+  .footer-top h4{font-size:16px;margin-bottom:10px;}
+  .footer-top p{color:var(--text-muted);font-size:14px;max-width:400px;}
+  .footer-links{display:flex;gap:22px;flex-wrap:wrap;}
+  .footer-links a{color:var(--text-muted);font-size:13px;}
+  .footer-links a:hover{color:var(--accent);}
+  .footer-bottom{
+    border-top:1px solid var(--border-soft);padding-top:22px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:13px;color:var(--text-faint);
+  }
+  .footer-bottom a{color:var(--text-faint);}
+  .footer-bottom a:hover{color:var(--accent);}
+
+  /* ===== SUB-PAGE HERO ===== */
+  .page-hero{padding:188px 0 56px;border-bottom:1px solid var(--border-soft);}
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--text-muted);letter-spacing:0.04em;margin-bottom:22px;transition:color .15s;
+  }
+  .back-link:hover{color:var(--accent);}
+  .page-hero h1{font-size:clamp(30px,4.4vw,46px);margin-bottom:12px;}
+  .page-hero p{color:var(--text-muted);font-size:16px;max-width:560px;}
+
+  /* ===== COMPARE ===== */
+  .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:64px 0;}
+  .compare-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;display:flex;flex-direction:column;}
+  .compare-card .img-wrap{height:170px;background:var(--bg-elevated);overflow:hidden;}
+  .compare-card .img-wrap img{width:100%;height:100%;object-fit:cover;}
+  .compare-card .cc-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex-grow:1;}
+  .compare-card h3{font-size:18px;}
+  .spec-list{display:flex;flex-direction:column;gap:0;border-top:1px dashed var(--border);flex-grow:1;}
+  .spec-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border);font-size:13px;}
+  .spec-row .k{color:var(--text-faint);font-family:'IBM Plex Mono',monospace;letter-spacing:0.03em;}
+  .spec-row .v{color:var(--text);font-weight:500;text-align:right;}
+  .compare-card .more{font-size:13px;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+  .compare-card .more::after{content:"→";transition:transform .15s;}
+  .compare-card:hover .more::after{transform:translateX(3px);}
+  .compare-card.placeholder{
+    align-items:center;justify-content:center;text-align:center;border-style:dashed;
+    background:transparent;padding:40px 26px;gap:10px;min-height:340px;
+  }
+  .compare-card.placeholder .plus{
+    width:40px;height:40px;border:1px dashed var(--text-faint);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:20px;margin-bottom:8px;
+  }
+  .compare-card.placeholder h4{font-size:15px;color:var(--text-muted);margin-bottom:6px;font-family:'Oswald',sans-serif;}
+  .compare-card.placeholder p{font-size:13px;color:var(--text-faint);max-width:220px;}
+
+  /* ===== VEHICLE DETAIL ===== */
+  .detail-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;padding:64px 0 96px;align-items:start;}
+  .detail-gallery{aspect-ratio:4/3;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg-elevated);}
+  .detail-gallery img{width:100%;height:100%;object-fit:cover;}
+  .detail-desc{margin-top:28px;}
+  .detail-desc h3{font-size:18px;margin-bottom:10px;}
+  .detail-desc p{color:var(--text-muted);font-size:15px;}
+  .detail-specs{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:26px;}
+  .detail-specs .spec-list{border-top:none;}
+  .detail-specs .spec-row:last-child{border-bottom:none;}
+  .detail-cta-box{border:1px solid var(--border-dim,var(--border));border-left:2px solid var(--accent);background:var(--bg-elevated);padding:22px;margin-top:22px;border-radius:var(--radius);}
+  .detail-cta-box h4{font-size:16px;margin-bottom:8px;}
+  .detail-cta-box p{color:var(--text-muted);font-size:14px;margin-bottom:16px;}
+
+  /* ===== LEGAL PAGES ===== */
+  .legal-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-faint);
+    margin-bottom:36px;padding-bottom:24px;border-bottom:1px dashed var(--border);
+  }
+  .legal-content{max-width:720px;padding:0 0 96px;}
+  .legal-section{padding:28px 0;border-top:1px dashed var(--border);}
+  .legal-section:first-child{border-top:none;padding-top:0;}
+  .legal-section h2{font-size:21px;margin-bottom:12px;display:flex;align-items:baseline;gap:10px;}
+  .legal-section .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);}
+  .legal-section p{color:var(--text-muted);font-size:15px;line-height:1.7;}
+
+  @media (max-width:860px){
+    nav.main-nav{display:none;}
+    .menu-toggle{display:inline-flex;align-items:center;justify-content:center;}
+    .mobile-nav:not([hidden]){
+      display:flex;flex-direction:column;background:var(--bg-elevated);
+      border-top:1px solid var(--border-soft);padding:10px 28px 18px;gap:4px;
+    }
+    .mobile-nav a{padding:12px 4px;font-size:15px;color:var(--text-muted);border-bottom:1px dashed var(--border-soft);}
+    .mobile-nav a:hover{color:var(--accent);}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .cs-grid{grid-template-columns:1fr;}
+    .about-wrap,.contact-wrap{grid-template-columns:1fr;}
+    .about-visual{order:-1;aspect-ratio:16/9;}
+    .compare-grid{grid-template-columns:1fr 1fr;}
+    .detail-layout{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .lang-grid{grid-template-columns:1fr;}
+    .header-right .btn-primary{display:none;}
+    .compare-grid{grid-template-columns:1fr;}
+    .topbar{justify-content:center;padding:0 16px;}
+    .topbar-item.email{display:none;}
+  }
+
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="tel:+3293782245" class="topbar-item"><span class="ic">☎</span> +32 9 378 22 45</a>
+  <a href="mailto:info@hertleerautomotive.be" class="topbar-item email"><span class="ic">✉</span> info@hertleerautomotive.be</a>
+</div>
+
+<!-- LANGUAGE MODAL -->
+<div class="lang-modal-overlay" id="langModalOverlay">
+  <div class="lang-modal">
+    <div class="stamp">HERTLEER<br>40+ JAAR</div>
+    <h3 data-i18n="modal.title">Kies uw taal</h3>
+    <p data-i18n="modal.subtitle">Selecteer uw voorkeurstaal voor deze website.</p>
+    <div class="lang-grid">
+      <button class="lang-option" data-lang="nl"><span class="lname">Nederlands</span><span class="lcode">NL</span></button>
+      <button class="lang-option" data-lang="fr"><span class="lname">Français</span><span class="lcode">FR</span></button>
+      <button class="lang-option" data-lang="en"><span class="lname">English</span><span class="lcode">EN</span></button>
+      <button class="lang-option" data-lang="de"><span class="lname">Deutsch</span><span class="lcode">DE</span></button>
+    </div>
+    <button class="btn-primary" id="modalContinue" data-i18n="modal.continue">Ga verder</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html#top" class="logo">
+      <span class="name">HERTLEER AUTOMOTIVE</span>
+      <span class="sub">OOSTEEKLO · BELGIË</span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html#services" data-i18n="nav.services">Diensten</a>
+      <a href="index.html#stock" data-i18n="nav.stock">Onze voorraad</a>
+      <a href="index.html#about" data-i18n="nav.about">Over ons</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-switch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langBtnLabel">NL</span><span class="chev">▾</span>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button data-lang="nl"><span>Nederlands</span><span class="code">NL</span></button>
+          <button data-lang="fr"><span>Français</span><span class="code">FR</span></button>
+          <button data-lang="en"><span>English</span><span class="code">EN</span></button>
+          <button data-lang="de"><span>Deutsch</span><span class="code">DE</span></button>
+        </div>
+      </div>
+      <a href="index.html#contact" class="btn-primary" data-i18n="nav.cta">Praat met ons</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="index.html#services" data-i18n="nav.services">Diensten</a>
+    <a href="index.html#stock" data-i18n="nav.stock">Onze voorraad</a>
+    <a href="index.html#about" data-i18n="nav.about">Over ons</a>
+    <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+  </div>
+</header>
+<main id="top">
+  <section class="page-hero" style="padding-bottom:0;border-bottom:none;">
+    <div class="wrap">
+      <a href="index.html#top" class="back-link" data-i18n="footer.totop">← Terug naar boven</a>
+      <div class="eyebrow" data-i18n="legal.eyebrow">Juridisch</div>
+      <h1 data-i18n="terms.title">Algemene voorwaarden</h1>
+      <p data-i18n="legal.intro">Van toepassing op HERTLEER AUTOMOTIVE BV, Ertveldesteenweg 102, 9968 Oosteeklo, België.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="legal-content">
+        <div class="legal-meta"><span data-i18n="legal.lastupdated">Laatst bijgewerkt</span>: <span data-i18n="legal.lastupdated.date">Augustus 2026</span></div>
+        <div class="legal-section">
+          <h2><span class="num">01</span> <span data-i18n="terms.s1.title">Titel</span></h2>
+          <div data-i18n="terms.s1.body"><p>Tekst</p></div>
+        </div>
+        <div class="legal-section">
+          <h2><span class="num">02</span> <span data-i18n="terms.s2.title">Titel</span></h2>
+          <div data-i18n="terms.s2.body"><p>Tekst</p></div>
+        </div>
+        <div class="legal-section">
+          <h2><span class="num">03</span> <span data-i18n="terms.s3.title">Titel</span></h2>
+          <div data-i18n="terms.s3.body"><p>Tekst</p></div>
+        </div>
+        <div class="legal-section">
+          <h2><span class="num">04</span> <span data-i18n="terms.s4.title">Titel</span></h2>
+          <div data-i18n="terms.s4.body"><p>Tekst</p></div>
+        </div>
+        <div class="legal-section">
+          <h2><span class="num">05</span> <span data-i18n="terms.s5.title">Titel</span></h2>
+          <div data-i18n="terms.s5.body"><p>Tekst</p></div>
+        </div>
+        <div class="legal-section">
+          <h2><span class="num">06</span> <span data-i18n="terms.s6.title">Titel</span></h2>
+          <div data-i18n="terms.s6.body"><p>Tekst</p></div>
+        </div>
+        <div class="legal-section">
+          <h2><span class="num">07</span> <span data-i18n="terms.s7.title">Titel</span></h2>
+          <div data-i18n="terms.s7.body"><p>Tekst</p></div>
+        </div>
+        <div class="legal-section">
+          <h2><span class="num">08</span> <span data-i18n="terms.s8.title">Titel</span></h2>
+          <div data-i18n="terms.s8.body"><p>Tekst</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <h4 data-i18n="footer.legal">Juridisch</h4>
+        <p data-i18n="footer.legaltext">Transparante afspraken en zorgvuldige omgang met uw gegevens. Heeft u vragen? Neem gerust contact met ons op.</p>
+      </div>
+      <div class="footer-links">
+        <a href="privacybeleid.html" data-i18n="footer.privacy">Privacybeleid</a>
+        <a href="cookiebeleid.html" data-i18n="footer.cookies">Cookiebeleid</a>
+        <a href="algemene-voorwaarden.html" data-i18n="footer.terms">Algemene voorwaarden</a>
+        <a href="disclaimer.html" data-i18n="footer.disclaimer">Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><span data-i18n="footer.copyright">© 2026 Hertleer Automotive</span> — <span data-i18n="footer.tagline">Mobiliteit met een persoonlijke aanpak.</span></span>
+      <a href="#top" data-i18n="footer.totop">Terug naar boven ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DICT = {
+  nl: {
+    "nav.services":"Diensten","nav.stock":"Onze voorraad","nav.about":"Over ons","nav.contact":"Contact","nav.cta":"Praat met ons",
+    "hero.eyebrow":"Uw route begint hier","hero.title":"Meer dan een auto. Een verhaal.",
+    "hero.subtitle":"Familiebedrijf met meer dan 40 jaar ervaring in verkoop, import, onderhoud en pechverhelping.",
+    "hero.cta":"Bekijk onze voorraad","hero.stat1":"Oosteeklo · België","hero.stat2":"40+ jaar ervaring","hero.stat3":"24/7 depannage",
+    "services.eyebrow":"Onze expertise","services.title":"Alles voor uw mobiliteit.",
+    "services.subtitle":"Van uw volgende droomwagen tot een dringende herstelling: Hertleer Automotive staat klaar voor particulieren, bedrijven en transporteurs.",
+    "service.1.title":"Uw droomwagen vinden","service.1.desc":"Wij zoeken, controleren en importeren uw ideale wagen uit België, Nederland of Duitsland. Persoonlijk advies van zoektocht tot levering.",
+    "service.2.title":"Onderhoud &amp; mechaniek","service.2.desc":"Van klein onderhoud tot complexe herstellingen: diagnose, remmen, banden, uitlijning, carrosserie en onderhoud voor alle merken.",
+    "service.3.title":"Pechverhelping 24/7","service.3.desc":"Panne onderweg? Onze depannagedienst staat dag en nacht klaar met drie interventievoertuigen om u snel weer op weg te helpen.",
+    "service.4.title":"Batterijen &amp; elektriciteit","service.4.desc":"VARTA, Bosch en FIAMM — AGM en loodzuur. Ook voor elektrische en hybride wagens met erkende diagnose en certificaten.",
+    "service.5.title":"Hydraulica &amp; zwaar transport","service.5.desc":"Slangen persen ter plaatse en herstellingen aan vrachtwagens, bussen, aanhangers, laadkleppen en andere laadsystemen.",
+    "service.6.title":"Airco &amp; autokeuring","service.6.desc":"Airco vullen, spoelen en lekken opsporen. We maken uw wagen keuringsklaar en rijden indien gewenst voor naar de keuring.",
+    "service.more":"Meer informatie",
+    "cs.eyebrow":"Binnenkort beschikbaar","cs.title":"Binnenkort beschikbaar","cs.compare":"Vergelijk wagens","cs.viewstock":"Bekijk aanbod",
+    "cs.badge":"COMING SOON","cs.cardtitle":"Binnenkort beschikbaar","cs.cardsub":"Nieuwe wagen in voorbereiding","cs.cardinfo":"Meer info volgt",
+    "cs.request":"Op zoek naar een specifiek merk of model?","cs.requestlink":"Bezorg ons uw zoekopdracht.",
+    "about.eyebrow":"Het verhaal achter Hertleer","about.title":"Van vader op zoon.",
+    "about.p1":"Hertleer Automotive is een familiebedrijf met meer dan 40 jaar ervaring. Marc en Maxime delen dezelfde passie voor sterke wagens, eerlijk advies en werk dat goed gedaan is.",
+    "about.p2":"In Oosteeklo combineren we persoonlijke service met technische kennis: van verkoop en import/export tot mechaniek, carrosserie, hydraulica en zwaar transport.",
+    "about.tag1":"Nederlands · English · Français","about.tag2":"B2C &amp; B2B",
+    "contact.eyebrow":"Neem contact op","contact.title":"Uw wagen. Ons vak. Samen vooruit.",
+    "contact.call":"Bel ons","contact.callsub":"Voor afspraken, herstellingen en depannage",
+    "contact.email":"E-mail","contact.emailcta":"Mail ons","contact.formcta":"Open het contactformulier",
+    "contact.visit":"Bezoek ons","contact.direct":"Rechtstreeks contact",
+    "form.title":"Vertel ons waarmee we helpen.","form.name":"Naam","form.email":"E-mail","form.message":"Waarmee kunnen we helpen?","form.submit":"Verstuur bericht",
+    "footer.legal":"Juridisch","footer.legaltext":"Transparante afspraken en zorgvuldige omgang met uw gegevens. Heeft u vragen? Neem gerust contact met ons op.",
+    "footer.privacy":"Privacybeleid","footer.cookies":"Cookiebeleid","footer.terms":"Algemene voorwaarden","footer.disclaimer":"Disclaimer",
+    "footer.copyright":"© 2026 Hertleer Automotive","footer.tagline":"Mobiliteit met een persoonlijke aanpak.","footer.totop":"Terug naar boven ↑",
+    "modal.title":"Kies uw taal","modal.subtitle":"Selecteer uw voorkeurstaal voor deze website.","modal.continue":"Ga verder",
+    "nav.backstock":"← Terug naar voorraad",
+    "compare.eyebrow":"Vergelijken","compare.title":"Vergelijk wagens",
+    "compare.subtitle":"Zet onze voorraad naast elkaar en bekijk in één oogopslag de belangrijkste specificaties.",
+    "compare.viewdetail":"Bekijk details","compare.addtitle":"Volgende wagen",
+    "compare.addtext":"Deze plaats wordt binnenkort ingevuld met een nieuwe wagen uit onze voorraad.",
+    "spec.price":"Prijs","spec.year":"Bouwjaar","spec.mileage":"Kilometerstand","spec.fuel":"Brandstof",
+    "spec.engine":"Motor","spec.transmission":"Transmissie","spec.body":"Carrosserie","spec.onrequest":"Op aanvraag",
+    "vehicle.eos.fuel":"Benzine","vehicle.eos.body":"Coupé-cabriolet",
+    "detail.eyebrow":"Uit onze voorraad","detail.description.title":"Over deze wagen",
+    "detail.description.text":"Deze Volkswagen EOS 1.4 TSI combineert een stijlvolle coupé-cabrioletcarrosserie met het praktische, vijfdelige hardtop dak. Grondig nagekeken door ons team en klaar voor de weg.",
+    "detail.cta.title":"Interesse in deze wagen?",
+    "detail.cta.text":"Neem contact op voor een proefrit, meer foto's of een vrijblijvende offerte.",
+    "detail.cta.button":"Contacteer ons",
+    "legal.eyebrow":"Juridisch","legal.intro":"Van toepassing op HERTLEER AUTOMOTIVE BV, Ertveldesteenweg 102, 9968 Oosteeklo, België.",
+    "legal.lastupdated":"Laatst bijgewerkt","legal.lastupdated.date":"Augustus 2026",
+    "privacy.title":"Privacybeleid",
+    "privacy.s1.title":"Wie zijn wij",
+    "privacy.s1.body":"<p>HERTLEER AUTOMOTIVE BV, met maatschappelijke zetel te Ertveldesteenweg 102, 9968 Oosteeklo, België (ondernemingsnummer op aanvraag), is verantwoordelijk voor de verwerking van uw persoonsgegevens zoals beschreven in dit privacybeleid. Voor vragen kan u ons contacteren via +32 9 378 22 45 of via het contactformulier op deze website.</p>",
+    "privacy.s2.title":"Welke gegevens verzamelen we",
+    "privacy.s2.body":"<p>Wij verzamelen de gegevens die u ons rechtstreeks bezorgt, zoals naam, e-mailadres, telefoonnummer en de inhoud van uw bericht wanneer u het contactformulier invult, ons belt of mailt. Wanneer u een wagen aankoopt, laat herstellen, onderhouden of depanneren, verwerken we ook voertuiggegevens (merk, model, chassisnummer, kilometerstand) en, waar relevant, facturatiegegevens.</p>",
+    "privacy.s3.title":"Waarom verwerken we uw gegevens",
+    "privacy.s3.body":"<p>We verwerken uw gegevens om uw vraag of aankoop te beantwoorden en op te volgen, een overeenkomst (verkoop, onderhoud, depannage) uit te voeren, te voldoen aan wettelijke verplichtingen zoals boekhouding, en in beperkte mate om onze dienstverlening te verbeteren. De rechtsgrond is telkens de uitvoering van een overeenkomst, een wettelijke verplichting, of ons gerechtvaardigd belang als familiebedrijf.</p>",
+    "privacy.s4.title":"Bewaartermijn",
+    "privacy.s4.body":"<p>We bewaren uw gegevens niet langer dan noodzakelijk voor de doeleinden waarvoor ze werden verzameld, en minstens zo lang als wettelijk vereist, bijvoorbeeld voor boekhoudkundige stukken.</p>",
+    "privacy.s5.title":"Delen met derden",
+    "privacy.s5.body":"<p>Wij verkopen uw gegevens nooit aan derden. We kunnen gegevens delen met dienstverleners die ons ondersteunen, zoals een boekhouder, IT-leverancier of hostingpartner, en enkel voor zover noodzakelijk, steeds onder passende afspraken.</p>",
+    "privacy.s6.title":"Uw rechten",
+    "privacy.s6.body":"<p>U heeft het recht op inzage, verbetering, verwijdering en beperking van uw gegevens, en het recht om bezwaar te maken tegen de verwerking ervan. U kan hiervoor contact met ons opnemen. U heeft ook het recht om een klacht in te dienen bij de Belgische Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).</p>",
+    "privacy.s7.title":"Beveiliging",
+    "privacy.s7.body":"<p>We nemen redelijke technische en organisatorische maatregelen om uw gegevens te beschermen tegen verlies, misbruik of ongeoorloofde toegang.</p>",
+    "privacy.s8.title":"Wijzigingen aan dit beleid",
+    "privacy.s8.body":"<p>We kunnen dit privacybeleid van tijd tot tijd aanpassen. De meest recente versie is steeds beschikbaar op deze pagina.</p>",
+    "cookie.title":"Cookiebeleid",
+    "cookie.s1.title":"Wat zijn cookies",
+    "cookie.s1.body":"<p>Cookies zijn kleine tekstbestanden die op uw toestel worden geplaatst wanneer u deze website bezoekt. Ze helpen de site correct te laten werken en, waar van toepassing, het gebruik ervan te begrijpen.</p>",
+    "cookie.s2.title":"Welke cookies gebruiken we",
+    "cookie.s2.body":"<p>Deze website gebruikt in de eerste plaats functionele cookies die noodzakelijk zijn om de site te laten werken, zoals het onthouden van uw taalkeuze. Indien we in de toekomst analytische of marketingcookies inzetten, vragen we hiervoor eerst uw toestemming via een cookiebanner, en werken we dit beleid bij.</p>",
+    "cookie.s3.title":"Cookies beheren",
+    "cookie.s3.body":"<p>U kan cookies op elk moment beheren of verwijderen via de instellingen van uw browser. Houd er rekening mee dat het uitschakelen van bepaalde cookies de werking van deze website kan beïnvloeden.</p>",
+    "cookie.s4.title":"Wijzigingen",
+    "cookie.s4.body":"<p>We kunnen dit cookiebeleid aanpassen wanneer onze cookiepraktijken wijzigen. Raadpleeg deze pagina regelmatig voor de meest actuele versie.</p>",
+    "terms.title":"Algemene voorwaarden",
+    "terms.s1.title":"Toepassingsgebied",
+    "terms.s1.body":"<p>Deze algemene voorwaarden zijn van toepassing op elke offerte, bestelling, verkoop, herstelling, onderhoud en depannage uitgevoerd door HERTLEER AUTOMOTIVE BV, tenzij schriftelijk anders overeengekomen.</p>",
+    "terms.s2.title":"Offertes en prijzen",
+    "terms.s2.body":"<p>Onze offertes zijn vrijblijvend en gelden tot de vermelde geldigheidsdatum, of anders 30 dagen. Prijzen zijn inclusief btw tenzij anders vermeld, en kunnen wijzigen bij onvoorziene omstandigheden zoals prijsstijgingen van onderdelen.</p>",
+    "terms.s3.title":"Verkoop van tweedehandswagens",
+    "terms.s3.body":"<p>Op de verkoop van tweedehandswagens aan consumenten is de wettelijke conformiteitsgarantie van toepassing. De precieze duur en voorwaarden van deze garantie worden vóór de aankoop schriftelijk aan de koper meegedeeld en zijn terug te vinden op de verkoopovereenkomst.</p>",
+    "terms.s4.title":"Herstellingen en onderhoud",
+    "terms.s4.body":"<p>Voor herstellingen en onderhoud vragen we, waar mogelijk, vooraf uw akkoord over een kostenraming. Bijkomende werken die tijdens de uitvoering nodig blijken, bespreken we zoveel mogelijk vooraf met u.</p>",
+    "terms.s5.title":"Betaling",
+    "terms.s5.body":"<p>Facturen zijn betaalbaar binnen de op de factuur vermelde termijn. Bij laattijdige betaling kunnen wettelijke intresten en een schadevergoeding worden aangerekend.</p>",
+    "terms.s6.title":"Aansprakelijkheid",
+    "terms.s6.body":"<p>Onze aansprakelijkheid is beperkt tot de directe schade die het rechtstreekse gevolg is van een fout onzentwege, en is in elk geval beperkt tot het bedrag van de betrokken factuur, behoudens in geval van opzet of zware fout.</p>",
+    "terms.s7.title":"Klachten",
+    "terms.s7.body":"<p>Klachten over geleverde diensten of goederen dienen ons zo snel mogelijk, en uiterlijk binnen de wettelijke termijn, schriftelijk te worden gemeld.</p>",
+    "terms.s8.title":"Toepasselijk recht en bevoegde rechtbank",
+    "terms.s8.body":"<p>Deze algemene voorwaarden worden beheerst door Belgisch recht. Bij geschillen zijn uitsluitend de rechtbanken van het gerechtelijk arrondissement Oost-Vlaanderen, afdeling Gent, bevoegd.</p>",
+    "disclaimer.title":"Disclaimer",
+    "disclaimer.s1.title":"Inhoud van de website",
+    "disclaimer.s1.body":"<p>De informatie op deze website is louter informatief. HERTLEER AUTOMOTIVE BV streeft naar correcte en actuele informatie, maar kan de juistheid, volledigheid of actualiteit ervan niet garanderen.</p>",
+    "disclaimer.s2.title":"Voorraad en afbeeldingen",
+    "disclaimer.s2.body":"<p>Getoonde wagens, foto's en beschikbaarheid zijn indicatief. Specificaties, kilometerstand en prijs van een specifiek voertuig worden pas bindend na schriftelijke bevestiging.</p>",
+    "disclaimer.s3.title":"Links naar derden",
+    "disclaimer.s3.body":"<p>Deze website kan links bevatten naar websites van derden. HERTLEER AUTOMOTIVE BV heeft geen controle over, en is niet verantwoordelijk voor, de inhoud van deze externe websites.</p>",
+    "disclaimer.s4.title":"Intellectuele eigendom",
+    "disclaimer.s4.body":"<p>De inhoud van deze website, met inbegrip van teksten, foto's en logo's, is beschermd door intellectuele eigendomsrechten en mag niet worden gebruikt zonder voorafgaande schriftelijke toestemming.</p>",
+    "disclaimer.s5.title":"Aansprakelijkheid",
+    "disclaimer.s5.body":"<p>HERTLEER AUTOMOTIVE BV is niet aansprakelijk voor eventuele schade die zou voortvloeien uit het gebruik van deze website of de onmogelijkheid om deze te raadplegen.</p>"
+  },
+  fr: {
+    "nav.services":"Services","nav.stock":"Notre stock","nav.about":"À propos","nav.contact":"Contact","nav.cta":"Discutons",
+    "hero.eyebrow":"Votre trajet commence ici","hero.title":"Plus qu'une voiture. Une histoire.",
+    "hero.subtitle":"Entreprise familiale forte de plus de 40 ans d'expérience en vente, import, entretien et dépannage.",
+    "hero.cta":"Découvrez notre stock","hero.stat1":"Oosteeklo · Belgique","hero.stat2":"40+ ans d'expérience","hero.stat3":"Dépannage 24/7",
+    "services.eyebrow":"Notre expertise","services.title":"Tout pour votre mobilité.",
+    "services.subtitle":"De votre prochaine voiture de rêve à une réparation urgente : Hertleer Automotive est là pour les particuliers, les entreprises et les transporteurs.",
+    "service.1.title":"Trouver votre voiture de rêve","service.1.desc":"Nous recherchons, contrôlons et importons votre voiture idéale depuis la Belgique, les Pays-Bas ou l'Allemagne. Conseil personnalisé, de la recherche à la livraison.",
+    "service.2.title":"Entretien &amp; mécanique","service.2.desc":"De l'entretien courant aux réparations complexes : diagnostic, freins, pneus, géométrie, carrosserie et entretien toutes marques.",
+    "service.3.title":"Dépannage 24/7","service.3.desc":"Une panne en route ? Notre service de dépannage est disponible jour et nuit avec trois véhicules d'intervention pour vous remettre rapidement en route.",
+    "service.4.title":"Batteries &amp; électricité","service.4.desc":"VARTA, Bosch et FIAMM — AGM et plomb-acide. Également pour véhicules électriques et hybrides, avec diagnostic agréé et certificats.",
+    "service.5.title":"Hydraulique &amp; transport lourd","service.5.desc":"Sertissage de flexibles sur place et réparations de camions, bus, remorques, hayons et autres systèmes de chargement.",
+    "service.6.title":"Climatisation &amp; contrôle technique","service.6.desc":"Recharge, rinçage et détection de fuites de climatisation. Nous préparons votre véhicule au contrôle technique et vous y conduisons si besoin.",
+    "service.more":"Plus d'informations",
+    "cs.eyebrow":"Bientôt disponible","cs.title":"Bientôt disponible","cs.compare":"Comparer les véhicules","cs.viewstock":"Voir l'offre",
+    "cs.badge":"BIENTÔT","cs.cardtitle":"Bientôt disponible","cs.cardsub":"Nouveau véhicule en préparation","cs.cardinfo":"Plus d'infos à venir",
+    "cs.request":"Vous cherchez une marque ou un modèle précis ?","cs.requestlink":"Faites-nous part de votre recherche.",
+    "about.eyebrow":"L'histoire d'Hertleer","about.title":"De père en fils.",
+    "about.p1":"Hertleer Automotive est une entreprise familiale forte de plus de 40 ans d'expérience. Marc et Maxime partagent la même passion pour les voitures solides, les conseils honnêtes et le travail bien fait.",
+    "about.p2":"À Oosteeklo, nous combinons service personnalisé et expertise technique : de la vente et l'import/export à la mécanique, la carrosserie, l'hydraulique et le transport lourd.",
+    "about.tag1":"Néerlandais · Anglais · Français","about.tag2":"B2C &amp; B2B",
+    "contact.eyebrow":"Contactez-nous","contact.title":"Votre voiture. Notre métier. Ensemble, avançons.",
+    "contact.call":"Appelez-nous","contact.callsub":"Pour rendez-vous, réparations et dépannage",
+    "contact.email":"E-mail","contact.emailcta":"Écrivez-nous","contact.formcta":"Ouvrir le formulaire de contact",
+    "contact.visit":"Venez nous voir","contact.direct":"Contact direct",
+    "form.title":"Dites-nous comment vous aider.","form.name":"Nom","form.email":"E-mail","form.message":"Comment pouvons-nous vous aider ?","form.submit":"Envoyer le message",
+    "footer.legal":"Mentions légales","footer.legaltext":"Des accords transparents et une gestion soignée de vos données. Des questions ? N'hésitez pas à nous contacter.",
+    "footer.privacy":"Politique de confidentialité","footer.cookies":"Politique de cookies","footer.terms":"Conditions générales","footer.disclaimer":"Avertissement",
+    "footer.copyright":"© 2026 Hertleer Automotive","footer.tagline":"La mobilité, avec une touche personnelle.","footer.totop":"Retour en haut ↑",
+    "modal.title":"Choisissez votre langue","modal.subtitle":"Sélectionnez votre langue préférée pour ce site.","modal.continue":"Continuer",
+    "nav.backstock":"← Retour au stock",
+    "compare.eyebrow":"Comparer","compare.title":"Comparer les véhicules",
+    "compare.subtitle":"Comparez notre stock côte à côte et consultez en un coup d'œil les principales spécifications.",
+    "compare.viewdetail":"Voir les détails","compare.addtitle":"Prochain véhicule",
+    "compare.addtext":"Cet emplacement sera bientôt complété par un nouveau véhicule de notre stock.",
+    "spec.price":"Prix","spec.year":"Année","spec.mileage":"Kilométrage","spec.fuel":"Carburant",
+    "spec.engine":"Moteur","spec.transmission":"Transmission","spec.body":"Carrosserie","spec.onrequest":"Sur demande",
+    "vehicle.eos.fuel":"Essence","vehicle.eos.body":"Coupé-cabriolet",
+    "detail.eyebrow":"Dans notre stock","detail.description.title":"À propos de ce véhicule",
+    "detail.description.text":"Cette Volkswagen EOS 1.4 TSI combine une carrosserie coupé-cabriolet élégante avec un toit rigide rétractable pratique en cinq parties. Entièrement contrôlée par notre équipe et prête à prendre la route.",
+    "detail.cta.title":"Intéressé par ce véhicule ?",
+    "detail.cta.text":"Contactez-nous pour un essai routier, plus de photos ou un devis sans engagement.",
+    "detail.cta.button":"Contactez-nous",
+    "legal.eyebrow":"Mentions légales","legal.intro":"Applicable à HERTLEER AUTOMOTIVE BV, Ertveldesteenweg 102, 9968 Oosteeklo, Belgique.",
+    "legal.lastupdated":"Dernière mise à jour","legal.lastupdated.date":"Août 2026",
+    "privacy.title":"Politique de confidentialité",
+    "privacy.s1.title":"Qui sommes-nous",
+    "privacy.s1.body":"<p>HERTLEER AUTOMOTIVE BV, dont le siège social est établi Ertveldesteenweg 102, 9968 Oosteeklo, Belgique (numéro d'entreprise sur demande), est responsable du traitement de vos données à caractère personnel tel que décrit dans cette politique de confidentialité. Pour toute question, contactez-nous au +32 9 378 22 45 ou via le formulaire de contact de ce site.</p>",
+    "privacy.s2.title":"Quelles données collectons-nous",
+    "privacy.s2.body":"<p>Nous collectons les données que vous nous fournissez directement, telles que votre nom, adresse e-mail, numéro de téléphone et le contenu de votre message lorsque vous remplissez le formulaire de contact, nous appelez ou nous écrivez. Lorsque vous achetez, faites réparer, entretenir ou dépanner un véhicule, nous traitons également des données relatives au véhicule (marque, modèle, numéro de châssis, kilométrage) et, le cas échéant, des données de facturation.</p>",
+    "privacy.s3.title":"Pourquoi traitons-nous vos données",
+    "privacy.s3.body":"<p>Nous traitons vos données afin de répondre à votre demande ou d'assurer le suivi de votre achat, d'exécuter un contrat (vente, entretien, dépannage), de respecter nos obligations légales telles que la comptabilité, et, dans une mesure limitée, d'améliorer nos services. La base juridique est à chaque fois l'exécution d'un contrat, une obligation légale, ou notre intérêt légitime en tant qu'entreprise familiale.</p>",
+    "privacy.s4.title":"Durée de conservation",
+    "privacy.s4.body":"<p>Nous ne conservons pas vos données plus longtemps que nécessaire aux fins pour lesquelles elles ont été collectées, et au moins aussi longtemps que la loi l'exige, par exemple pour les documents comptables.</p>",
+    "privacy.s5.title":"Partage avec des tiers",
+    "privacy.s5.body":"<p>Nous ne vendons jamais vos données à des tiers. Nous pouvons partager des données avec des prestataires qui nous assistent, tels qu'un comptable, un fournisseur informatique ou un hébergeur, uniquement dans la mesure nécessaire et toujours sous des accords appropriés.</p>",
+    "privacy.s6.title":"Vos droits",
+    "privacy.s6.body":"<p>Vous avez le droit d'accéder à vos données, de les rectifier, de les supprimer et d'en limiter le traitement, ainsi que le droit de vous y opposer. Vous pouvez nous contacter à cet effet. Vous avez également le droit d'introduire une plainte auprès de l'Autorité de protection des données belge (autoriteprotectiondonnees.be).</p>",
+    "privacy.s7.title":"Sécurité",
+    "privacy.s7.body":"<p>Nous prenons des mesures techniques et organisationnelles raisonnables pour protéger vos données contre la perte, l'utilisation abusive ou l'accès non autorisé.</p>",
+    "privacy.s8.title":"Modifications de cette politique",
+    "privacy.s8.body":"<p>Nous pouvons modifier cette politique de confidentialité de temps à autre. La version la plus récente est toujours disponible sur cette page.</p>",
+    "cookie.title":"Politique de cookies",
+    "cookie.s1.title":"Que sont les cookies",
+    "cookie.s1.body":"<p>Les cookies sont de petits fichiers texte placés sur votre appareil lorsque vous visitez ce site. Ils aident le site à fonctionner correctement et, le cas échéant, à comprendre son utilisation.</p>",
+    "cookie.s2.title":"Quels cookies utilisons-nous",
+    "cookie.s2.body":"<p>Ce site utilise principalement des cookies fonctionnels nécessaires à son bon fonctionnement, comme la mémorisation de votre choix de langue. Si nous déployons à l'avenir des cookies analytiques ou marketing, nous demanderons d'abord votre consentement via une bannière de cookies, et mettrons cette politique à jour.</p>",
+    "cookie.s3.title":"Gérer les cookies",
+    "cookie.s3.body":"<p>Vous pouvez gérer ou supprimer les cookies à tout moment via les paramètres de votre navigateur. Notez que la désactivation de certains cookies peut affecter le fonctionnement de ce site.</p>",
+    "cookie.s4.title":"Modifications",
+    "cookie.s4.body":"<p>Nous pouvons modifier cette politique de cookies lorsque nos pratiques évoluent. Consultez régulièrement cette page pour la version la plus récente.</p>",
+    "terms.title":"Conditions générales",
+    "terms.s1.title":"Champ d'application",
+    "terms.s1.body":"<p>Les présentes conditions générales s'appliquent à toute offre, commande, vente, réparation, entretien et dépannage effectués par HERTLEER AUTOMOTIVE BV, sauf accord écrit contraire.</p>",
+    "terms.s2.title":"Devis et prix",
+    "terms.s2.body":"<p>Nos devis sont sans engagement et valables jusqu'à la date de validité indiquée, ou à défaut 30 jours. Les prix sont TVA comprise sauf mention contraire, et peuvent varier en cas de circonstances imprévues telles qu'une hausse du prix des pièces.</p>",
+    "terms.s3.title":"Vente de véhicules d'occasion",
+    "terms.s3.body":"<p>La vente de véhicules d'occasion à des consommateurs est soumise à la garantie légale de conformité. La durée et les conditions précises de cette garantie sont communiquées par écrit à l'acheteur avant l'achat et figurent sur le contrat de vente.</p>",
+    "terms.s4.title":"Réparations et entretien",
+    "terms.s4.body":"<p>Pour les réparations et l'entretien, nous demandons, dans la mesure du possible, votre accord préalable sur une estimation des coûts. Les travaux supplémentaires qui s'avèrent nécessaires en cours d'exécution sont autant que possible discutés au préalable avec vous.</p>",
+    "terms.s5.title":"Paiement",
+    "terms.s5.body":"<p>Les factures sont payables dans le délai indiqué sur celles-ci. En cas de retard de paiement, des intérêts légaux et une indemnité peuvent être réclamés.</p>",
+    "terms.s6.title":"Responsabilité",
+    "terms.s6.body":"<p>Notre responsabilité est limitée au dommage direct résultant directement d'une faute de notre part, et est en tout état de cause limitée au montant de la facture concernée, sauf en cas de dol ou de faute lourde.</p>",
+    "terms.s7.title":"Réclamations",
+    "terms.s7.body":"<p>Toute réclamation concernant les services ou biens fournis doit nous être signalée par écrit dans les meilleurs délais, et au plus tard dans le délai légal.</p>",
+    "terms.s8.title":"Droit applicable et juridiction compétente",
+    "terms.s8.body":"<p>Les présentes conditions générales sont régies par le droit belge. Tout litige relève de la compétence exclusive des tribunaux de l'arrondissement judiciaire de Flandre orientale, division de Gand.</p>",
+    "disclaimer.title":"Avertissement",
+    "disclaimer.s1.title":"Contenu du site",
+    "disclaimer.s1.body":"<p>Les informations figurant sur ce site sont fournies à titre purement informatif. HERTLEER AUTOMOTIVE BV s'efforce de fournir des informations exactes et à jour, mais ne peut en garantir l'exactitude, l'exhaustivité ou l'actualité.</p>",
+    "disclaimer.s2.title":"Stock et images",
+    "disclaimer.s2.body":"<p>Les véhicules, photos et disponibilités présentés sont indicatifs. Les spécifications, le kilométrage et le prix d'un véhicule spécifique ne deviennent contraignants qu'après confirmation écrite.</p>",
+    "disclaimer.s3.title":"Liens vers des tiers",
+    "disclaimer.s3.body":"<p>Ce site peut contenir des liens vers des sites de tiers. HERTLEER AUTOMOTIVE BV n'exerce aucun contrôle sur le contenu de ces sites externes et n'en est pas responsable.</p>",
+    "disclaimer.s4.title":"Propriété intellectuelle",
+    "disclaimer.s4.body":"<p>Le contenu de ce site, y compris les textes, photos et logos, est protégé par des droits de propriété intellectuelle et ne peut être utilisé sans autorisation écrite préalable.</p>",
+    "disclaimer.s5.title":"Responsabilité",
+    "disclaimer.s5.body":"<p>HERTLEER AUTOMOTIVE BV n'est pas responsable des dommages éventuels résultant de l'utilisation de ce site ou de l'impossibilité de le consulter.</p>"
+  },
+  en: {
+    "nav.services":"Services","nav.stock":"Our stock","nav.about":"About us","nav.contact":"Contact","nav.cta":"Talk to us",
+    "hero.eyebrow":"Your journey starts here","hero.title":"More than a car. A story.",
+    "hero.subtitle":"A family business with more than 40 years of experience in sales, import, maintenance and roadside assistance.",
+    "hero.cta":"View our stock","hero.stat1":"Oosteeklo · Belgium","hero.stat2":"40+ years of experience","hero.stat3":"24/7 roadside assistance",
+    "services.eyebrow":"Our expertise","services.title":"Everything for your mobility.",
+    "services.subtitle":"From your next dream car to an urgent repair: Hertleer Automotive is here for private individuals, businesses and hauliers.",
+    "service.1.title":"Finding your dream car","service.1.desc":"We search for, inspect and import your ideal car from Belgium, the Netherlands or Germany. Personal advice from search to delivery.",
+    "service.2.title":"Maintenance &amp; mechanics","service.2.desc":"From routine maintenance to complex repairs: diagnostics, brakes, tyres, wheel alignment, bodywork and servicing for all makes.",
+    "service.3.title":"24/7 roadside assistance","service.3.desc":"Broken down on the road? Our recovery service is available day and night with three response vehicles to get you moving again quickly.",
+    "service.4.title":"Batteries &amp; electrics","service.4.desc":"VARTA, Bosch and FIAMM — AGM and lead-acid. Also for electric and hybrid vehicles, with certified diagnostics and certificates.",
+    "service.5.title":"Hydraulics &amp; heavy transport","service.5.desc":"On-site hose crimping and repairs to trucks, buses, trailers, tail lifts and other loading systems.",
+    "service.6.title":"Air conditioning &amp; vehicle inspection","service.6.desc":"Air-con refills, flushing and leak detection. We get your car ready for inspection and can drive it there for you if needed.",
+    "service.more":"Learn more",
+    "cs.eyebrow":"Coming soon","cs.title":"Coming soon","cs.compare":"Compare cars","cs.viewstock":"View listing",
+    "cs.badge":"COMING SOON","cs.cardtitle":"Coming soon","cs.cardsub":"New car in preparation","cs.cardinfo":"More info to follow",
+    "cs.request":"Looking for a specific make or model?","cs.requestlink":"Send us your request.",
+    "about.eyebrow":"The story behind Hertleer","about.title":"Father to son.",
+    "about.p1":"Hertleer Automotive is a family business with more than 40 years of experience. Marc and Maxime share the same passion for solid cars, honest advice and work done right.",
+    "about.p2":"In Oosteeklo we combine personal service with technical knowledge: from sales and import/export to mechanics, bodywork, hydraulics and heavy transport.",
+    "about.tag1":"Dutch · English · French","about.tag2":"B2C &amp; B2B",
+    "contact.eyebrow":"Get in touch","contact.title":"Your car. Our craft. Moving forward together.",
+    "contact.call":"Call us","contact.callsub":"For appointments, repairs and roadside assistance",
+    "contact.email":"E-mail","contact.emailcta":"Email us","contact.formcta":"Open the contact form",
+    "contact.visit":"Visit us","contact.direct":"Direct contact",
+    "form.title":"Tell us how we can help.","form.name":"Name","form.email":"E-mail","form.message":"How can we help?","form.submit":"Send message",
+    "footer.legal":"Legal","footer.legaltext":"Transparent agreements and careful handling of your data. Questions? Feel free to contact us.",
+    "footer.privacy":"Privacy policy","footer.cookies":"Cookie policy","footer.terms":"Terms &amp; conditions","footer.disclaimer":"Disclaimer",
+    "footer.copyright":"© 2026 Hertleer Automotive","footer.tagline":"Mobility with a personal touch.","footer.totop":"Back to top ↑",
+    "modal.title":"Choose your language","modal.subtitle":"Select your preferred language for this website.","modal.continue":"Continue",
+    "nav.backstock":"← Back to stock",
+    "compare.eyebrow":"Compare","compare.title":"Compare cars",
+    "compare.subtitle":"Line up our stock side by side and see the key specifications at a glance.",
+    "compare.viewdetail":"View details","compare.addtitle":"Next vehicle",
+    "compare.addtext":"This slot will soon be filled with a new vehicle from our stock.",
+    "spec.price":"Price","spec.year":"Year","spec.mileage":"Mileage","spec.fuel":"Fuel",
+    "spec.engine":"Engine","spec.transmission":"Transmission","spec.body":"Body type","spec.onrequest":"On request",
+    "vehicle.eos.fuel":"Gasoline","vehicle.eos.body":"Coupé convertible",
+    "detail.eyebrow":"From our stock","detail.description.title":"About this car",
+    "detail.description.text":"This Volkswagen EOS 1.4 TSI combines a stylish coupé-convertible body with the practical five-section retractable hardtop roof. Thoroughly inspected by our team and ready for the road.",
+    "detail.cta.title":"Interested in this car?",
+    "detail.cta.text":"Get in touch for a test drive, more photos or a no-obligation quote.",
+    "detail.cta.button":"Contact us",
+    "legal.eyebrow":"Legal","legal.intro":"Applicable to HERTLEER AUTOMOTIVE BV, Ertveldesteenweg 102, 9968 Oosteeklo, Belgium.",
+    "legal.lastupdated":"Last updated","legal.lastupdated.date":"August 2026",
+    "privacy.title":"Privacy Policy",
+    "privacy.s1.title":"Who we are",
+    "privacy.s1.body":"<p>HERTLEER AUTOMOTIVE BV, with registered office at Ertveldesteenweg 102, 9968 Oosteeklo, Belgium (company number available on request), is responsible for processing your personal data as described in this privacy policy. For questions, contact us at +32 9 378 22 45 or via the contact form on this website.</p>",
+    "privacy.s2.title":"What data we collect",
+    "privacy.s2.body":"<p>We collect the data you provide directly, such as your name, email address, phone number and the content of your message when you fill in the contact form, call or email us. When you buy, repair, service or have a vehicle recovered, we also process vehicle data (make, model, chassis number, mileage) and, where relevant, billing information.</p>",
+    "privacy.s3.title":"Why we process your data",
+    "privacy.s3.body":"<p>We process your data to respond to and follow up your request or purchase, to perform a contract (sale, maintenance, roadside assistance), to comply with legal obligations such as bookkeeping, and, to a limited extent, to improve our services. The legal basis is, in each case, contract performance, a legal obligation, or our legitimate interest as a family business.</p>",
+    "privacy.s4.title":"Retention period",
+    "privacy.s4.body":"<p>We do not keep your data longer than necessary for the purposes for which it was collected, and at least as long as required by law, for example for accounting records.</p>",
+    "privacy.s5.title":"Sharing with third parties",
+    "privacy.s5.body":"<p>We never sell your data to third parties. We may share data with service providers who support us, such as an accountant, IT provider or hosting partner, only to the extent necessary and always under appropriate agreements.</p>",
+    "privacy.s6.title":"Your rights",
+    "privacy.s6.body":"<p>You have the right to access, correct, delete and restrict your data, and the right to object to its processing. You can contact us to exercise these rights. You also have the right to lodge a complaint with the Belgian Data Protection Authority (dataprotectionauthority.be).</p>",
+    "privacy.s7.title":"Security",
+    "privacy.s7.body":"<p>We take reasonable technical and organisational measures to protect your data against loss, misuse or unauthorised access.</p>",
+    "privacy.s8.title":"Changes to this policy",
+    "privacy.s8.body":"<p>We may update this privacy policy from time to time. The most recent version is always available on this page.</p>",
+    "cookie.title":"Cookie Policy",
+    "cookie.s1.title":"What are cookies",
+    "cookie.s1.body":"<p>Cookies are small text files placed on your device when you visit this website. They help the site work correctly and, where applicable, help us understand how it is used.</p>",
+    "cookie.s2.title":"Which cookies we use",
+    "cookie.s2.body":"<p>This website primarily uses functional cookies that are necessary for it to work, such as remembering your language choice. If we introduce analytics or marketing cookies in the future, we will first ask for your consent via a cookie banner and update this policy accordingly.</p>",
+    "cookie.s3.title":"Managing cookies",
+    "cookie.s3.body":"<p>You can manage or delete cookies at any time through your browser settings. Note that disabling certain cookies may affect how this website functions.</p>",
+    "cookie.s4.title":"Changes",
+    "cookie.s4.body":"<p>We may update this cookie policy as our cookie practices change. Check this page regularly for the most current version.</p>",
+    "terms.title":"Terms &amp; Conditions",
+    "terms.s1.title":"Scope",
+    "terms.s1.body":"<p>These terms and conditions apply to every quote, order, sale, repair, maintenance and roadside assistance carried out by HERTLEER AUTOMOTIVE BV, unless otherwise agreed in writing.</p>",
+    "terms.s2.title":"Quotes and prices",
+    "terms.s2.body":"<p>Our quotes are non-binding and valid until the stated expiry date, or otherwise 30 days. Prices include VAT unless stated otherwise, and may change due to unforeseen circumstances such as rising parts prices.</p>",
+    "terms.s3.title":"Sale of used cars",
+    "terms.s3.body":"<p>The sale of used cars to consumers is subject to the statutory conformity guarantee. The exact duration and conditions of this guarantee are communicated to the buyer in writing before purchase and are set out in the sales agreement.</p>",
+    "terms.s4.title":"Repairs and maintenance",
+    "terms.s4.body":"<p>For repairs and maintenance, we ask, where possible, for your agreement to a cost estimate beforehand. Any additional work found to be necessary during the job is discussed with you in advance wherever possible.</p>",
+    "terms.s5.title":"Payment",
+    "terms.s5.body":"<p>Invoices are payable within the term stated on the invoice. In the event of late payment, statutory interest and compensation may be charged.</p>",
+    "terms.s6.title":"Liability",
+    "terms.s6.body":"<p>Our liability is limited to direct damage that is the direct result of a fault on our part, and is in any event limited to the amount of the invoice concerned, except in the case of intent or gross negligence.</p>",
+    "terms.s7.title":"Complaints",
+    "terms.s7.body":"<p>Complaints about services or goods provided must be reported to us in writing as soon as possible, and at the latest within the statutory period.</p>",
+    "terms.s8.title":"Governing law and jurisdiction",
+    "terms.s8.body":"<p>These terms and conditions are governed by Belgian law. Any dispute falls under the exclusive jurisdiction of the courts of the judicial district of East Flanders, Ghent division.</p>",
+    "disclaimer.title":"Disclaimer",
+    "disclaimer.s1.title":"Website content",
+    "disclaimer.s1.body":"<p>The information on this website is provided for informational purposes only. HERTLEER AUTOMOTIVE BV strives for accurate and up-to-date information but cannot guarantee its accuracy, completeness or currency.</p>",
+    "disclaimer.s2.title":"Stock and images",
+    "disclaimer.s2.body":"<p>Vehicles, photos and availability shown are indicative. Specifications, mileage and price of a specific vehicle only become binding after written confirmation.</p>",
+    "disclaimer.s3.title":"Links to third parties",
+    "disclaimer.s3.body":"<p>This website may contain links to third-party websites. HERTLEER AUTOMOTIVE BV has no control over, and is not responsible for, the content of these external websites.</p>",
+    "disclaimer.s4.title":"Intellectual property",
+    "disclaimer.s4.body":"<p>The content of this website, including text, photos and logos, is protected by intellectual property rights and may not be used without prior written permission.</p>",
+    "disclaimer.s5.title":"Liability",
+    "disclaimer.s5.body":"<p>HERTLEER AUTOMOTIVE BV is not liable for any damage arising from the use of this website or the inability to access it.</p>"
+  },
+  de: {
+    "nav.services":"Dienstleistungen","nav.stock":"Unser Bestand","nav.about":"Über uns","nav.contact":"Kontakt","nav.cta":"Sprechen Sie mit uns",
+    "hero.eyebrow":"Ihre Reise beginnt hier","hero.title":"Mehr als ein Auto. Eine Geschichte.",
+    "hero.subtitle":"Familienunternehmen mit mehr als 40 Jahren Erfahrung in Verkauf, Import, Wartung und Pannenhilfe.",
+    "hero.cta":"Unseren Bestand ansehen","hero.stat1":"Oosteeklo · Belgien","hero.stat2":"40+ Jahre Erfahrung","hero.stat3":"24/7 Pannenhilfe",
+    "services.eyebrow":"Unsere Expertise","services.title":"Alles für Ihre Mobilität.",
+    "services.subtitle":"Vom nächsten Traumauto bis zur dringenden Reparatur: Hertleer Automotive ist da für Privatpersonen, Unternehmen und Transporteure.",
+    "service.1.title":"Ihr Traumauto finden","service.1.desc":"Wir suchen, prüfen und importieren Ihr ideales Auto aus Belgien, den Niederlanden oder Deutschland. Persönliche Beratung von der Suche bis zur Lieferung.",
+    "service.2.title":"Wartung &amp; Mechanik","service.2.desc":"Von der kleinen Wartung bis zu komplexen Reparaturen: Diagnose, Bremsen, Reifen, Achsvermessung, Karosserie und Service für alle Marken.",
+    "service.3.title":"Pannenhilfe 24/7","service.3.desc":"Panne unterwegs? Unser Pannendienst steht Tag und Nacht mit drei Einsatzfahrzeugen bereit, um Sie schnell wieder auf die Straße zu bringen.",
+    "service.4.title":"Batterien &amp; Elektrik","service.4.desc":"VARTA, Bosch und FIAMM — AGM und Blei-Säure. Auch für Elektro- und Hybridfahrzeuge mit zertifizierter Diagnose und Zertifikaten.",
+    "service.5.title":"Hydraulik &amp; Schwertransport","service.5.desc":"Schlauchpressen vor Ort sowie Reparaturen an LKWs, Bussen, Anhängern, Ladebordwänden und anderen Ladesystemen.",
+    "service.6.title":"Klimaanlage &amp; Fahrzeuguntersuchung","service.6.desc":"Klimaanlage befüllen, spülen und auf Lecks prüfen. Wir machen Ihr Auto untersuchungsbereit und fahren es auf Wunsch zur Prüfung.",
+    "service.more":"Mehr erfahren",
+    "cs.eyebrow":"Demnächst verfügbar","cs.title":"Demnächst verfügbar","cs.compare":"Fahrzeuge vergleichen","cs.viewstock":"Angebot ansehen",
+    "cs.badge":"DEMNÄCHST","cs.cardtitle":"Demnächst verfügbar","cs.cardsub":"Neues Fahrzeug in Vorbereitung","cs.cardinfo":"Weitere Infos folgen",
+    "cs.request":"Suchen Sie eine bestimmte Marke oder ein Modell?","cs.requestlink":"Teilen Sie uns Ihre Anfrage mit.",
+    "about.eyebrow":"Die Geschichte hinter Hertleer","about.title":"Vom Vater zum Sohn.",
+    "about.p1":"Hertleer Automotive ist ein Familienunternehmen mit mehr als 40 Jahren Erfahrung. Marc und Maxime teilen dieselbe Leidenschaft für solide Autos, ehrliche Beratung und gut gemachte Arbeit.",
+    "about.p2":"In Oosteeklo verbinden wir persönlichen Service mit technischem Know-how: von Verkauf und Import/Export bis zu Mechanik, Karosserie, Hydraulik und Schwertransport.",
+    "about.tag1":"Niederländisch · Englisch · Französisch","about.tag2":"B2C &amp; B2B",
+    "contact.eyebrow":"Kontaktieren Sie uns","contact.title":"Ihr Auto. Unser Handwerk. Gemeinsam vorwärts.",
+    "contact.call":"Rufen Sie uns an","contact.callsub":"Für Termine, Reparaturen und Pannenhilfe",
+    "contact.email":"E-Mail","contact.emailcta":"Schreiben Sie uns","contact.formcta":"Kontaktformular öffnen",
+    "contact.visit":"Besuchen Sie uns","contact.direct":"Direktkontakt",
+    "form.title":"Sagen Sie uns, wobei wir helfen können.","form.name":"Name","form.email":"E-Mail","form.message":"Wobei können wir helfen?","form.submit":"Nachricht senden",
+    "footer.legal":"Rechtliches","footer.legaltext":"Transparente Vereinbarungen und ein sorgfältiger Umgang mit Ihren Daten. Fragen? Kontaktieren Sie uns gerne.",
+    "footer.privacy":"Datenschutz","footer.cookies":"Cookie-Richtlinie","footer.terms":"Allgemeine Geschäftsbedingungen","footer.disclaimer":"Haftungsausschluss",
+    "footer.copyright":"© 2026 Hertleer Automotive","footer.tagline":"Mobilität mit persönlichem Ansatz.","footer.totop":"Nach oben ↑",
+    "modal.title":"Wählen Sie Ihre Sprache","modal.subtitle":"Wählen Sie Ihre bevorzugte Sprache für diese Website.","modal.continue":"Weiter",
+    "nav.backstock":"← Zurück zum Bestand",
+    "compare.eyebrow":"Vergleichen","compare.title":"Fahrzeuge vergleichen",
+    "compare.subtitle":"Stellen Sie unseren Bestand nebeneinander und sehen Sie die wichtigsten Spezifikationen auf einen Blick.",
+    "compare.viewdetail":"Details ansehen","compare.addtitle":"Nächstes Fahrzeug",
+    "compare.addtext":"Dieser Platz wird bald mit einem neuen Fahrzeug aus unserem Bestand gefüllt.",
+    "spec.price":"Preis","spec.year":"Baujahr","spec.mileage":"Kilometerstand","spec.fuel":"Kraftstoff",
+    "spec.engine":"Motor","spec.transmission":"Getriebe","spec.body":"Karosserie","spec.onrequest":"Auf Anfrage",
+    "vehicle.eos.fuel":"Benzin","vehicle.eos.body":"Coupé-Cabrio",
+    "detail.eyebrow":"Aus unserem Bestand","detail.description.title":"Über dieses Fahrzeug",
+    "detail.description.text":"Dieser Volkswagen EOS 1.4 TSI verbindet eine stilvolle Coupé-Cabrio-Karosserie mit dem praktischen, fünfteiligen Hardtop-Klappdach. Von unserem Team gründlich geprüft und startklar.",
+    "detail.cta.title":"Interesse an diesem Fahrzeug?",
+    "detail.cta.text":"Kontaktieren Sie uns für eine Probefahrt, weitere Fotos oder ein unverbindliches Angebot.",
+    "detail.cta.button":"Kontaktieren Sie uns",
+    "legal.eyebrow":"Rechtliches","legal.intro":"Gültig für HERTLEER AUTOMOTIVE BV, Ertveldesteenweg 102, 9968 Oosteeklo, Belgien.",
+    "legal.lastupdated":"Zuletzt aktualisiert","legal.lastupdated.date":"August 2026",
+    "privacy.title":"Datenschutzerklärung",
+    "privacy.s1.title":"Wer wir sind",
+    "privacy.s1.body":"<p>HERTLEER AUTOMOTIVE BV, mit Sitz in Ertveldesteenweg 102, 9968 Oosteeklo, Belgien (Unternehmensnummer auf Anfrage), ist verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten gemäß dieser Datenschutzerklärung. Bei Fragen erreichen Sie uns unter +32 9 378 22 45 oder über das Kontaktformular auf dieser Website.</p>",
+    "privacy.s2.title":"Welche Daten wir erheben",
+    "privacy.s2.body":"<p>Wir erheben die Daten, die Sie uns direkt mitteilen, wie Name, E-Mail-Adresse, Telefonnummer und den Inhalt Ihrer Nachricht, wenn Sie das Kontaktformular ausfüllen, uns anrufen oder mailen. Wenn Sie ein Fahrzeug kaufen, reparieren, warten oder abschleppen lassen, verarbeiten wir zudem Fahrzeugdaten (Marke, Modell, Fahrgestellnummer, Kilometerstand) und, sofern relevant, Rechnungsdaten.</p>",
+    "privacy.s3.title":"Warum wir Ihre Daten verarbeiten",
+    "privacy.s3.body":"<p>Wir verarbeiten Ihre Daten, um Ihre Anfrage oder Ihren Kauf zu beantworten und zu bearbeiten, einen Vertrag (Verkauf, Wartung, Pannenhilfe) zu erfüllen, gesetzlichen Verpflichtungen wie der Buchhaltung nachzukommen und, in begrenztem Umfang, um unsere Dienstleistungen zu verbessern. Rechtsgrundlage ist jeweils die Vertragserfüllung, eine gesetzliche Verpflichtung oder unser berechtigtes Interesse als Familienunternehmen.</p>",
+    "privacy.s4.title":"Aufbewahrungsdauer",
+    "privacy.s4.body":"<p>Wir bewahren Ihre Daten nicht länger auf als für die Zwecke erforderlich, für die sie erhoben wurden, und mindestens so lange, wie es gesetzlich vorgeschrieben ist, etwa für Buchhaltungsunterlagen.</p>",
+    "privacy.s5.title":"Weitergabe an Dritte",
+    "privacy.s5.body":"<p>Wir verkaufen Ihre Daten niemals an Dritte. Wir können Daten mit Dienstleistern teilen, die uns unterstützen, etwa einem Buchhalter, IT-Anbieter oder Hosting-Partner, nur soweit erforderlich und stets unter angemessenen Vereinbarungen.</p>",
+    "privacy.s6.title":"Ihre Rechte",
+    "privacy.s6.body":"<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung Ihrer Daten sowie das Recht, der Verarbeitung zu widersprechen. Sie können sich hierfür an uns wenden. Sie haben zudem das Recht, eine Beschwerde bei der belgischen Datenschutzbehörde einzureichen (gegevensbeschermingsautoriteit.be).</p>",
+    "privacy.s7.title":"Sicherheit",
+    "privacy.s7.body":"<p>Wir treffen angemessene technische und organisatorische Maßnahmen, um Ihre Daten vor Verlust, Missbrauch oder unbefugtem Zugriff zu schützen.</p>",
+    "privacy.s8.title":"Änderungen dieser Richtlinie",
+    "privacy.s8.body":"<p>Wir können diese Datenschutzerklärung von Zeit zu Zeit anpassen. Die jeweils aktuelle Version ist stets auf dieser Seite verfügbar.</p>",
+    "cookie.title":"Cookie-Richtlinie",
+    "cookie.s1.title":"Was sind Cookies",
+    "cookie.s1.body":"<p>Cookies sind kleine Textdateien, die beim Besuch dieser Website auf Ihrem Gerät gespeichert werden. Sie helfen dabei, dass die Website korrekt funktioniert, und gegebenenfalls, ihre Nutzung zu verstehen.</p>",
+    "cookie.s2.title":"Welche Cookies wir verwenden",
+    "cookie.s2.body":"<p>Diese Website verwendet in erster Linie funktionale Cookies, die für den Betrieb der Website notwendig sind, etwa um Ihre Sprachwahl zu speichern. Sollten wir künftig Analyse- oder Marketing-Cookies einsetzen, holen wir zuvor Ihre Zustimmung über einen Cookie-Banner ein und aktualisieren diese Richtlinie entsprechend.</p>",
+    "cookie.s3.title":"Cookies verwalten",
+    "cookie.s3.body":"<p>Sie können Cookies jederzeit über die Einstellungen Ihres Browsers verwalten oder löschen. Beachten Sie, dass das Deaktivieren bestimmter Cookies die Funktion dieser Website beeinträchtigen kann.</p>",
+    "cookie.s4.title":"Änderungen",
+    "cookie.s4.body":"<p>Wir können diese Cookie-Richtlinie anpassen, wenn sich unsere Cookie-Praktiken ändern. Bitte prüfen Sie diese Seite regelmäßig auf die aktuellste Version.</p>",
+    "terms.title":"Allgemeine Geschäftsbedingungen",
+    "terms.s1.title":"Anwendungsbereich",
+    "terms.s1.body":"<p>Diese allgemeinen Geschäftsbedingungen gelten für jedes Angebot, jede Bestellung, jeden Verkauf, jede Reparatur, Wartung und Pannenhilfe von HERTLEER AUTOMOTIVE BV, sofern nicht schriftlich anders vereinbart.</p>",
+    "terms.s2.title":"Angebote und Preise",
+    "terms.s2.body":"<p>Unsere Angebote sind unverbindlich und gelten bis zum angegebenen Ablaufdatum, andernfalls 30 Tage. Preise verstehen sich inklusive MwSt., sofern nicht anders angegeben, und können sich bei unvorhergesehenen Umständen wie steigenden Teilepreisen ändern.</p>",
+    "terms.s3.title":"Verkauf von Gebrauchtfahrzeugen",
+    "terms.s3.body":"<p>Für den Verkauf von Gebrauchtfahrzeugen an Verbraucher gilt die gesetzliche Konformitätsgarantie. Die genaue Dauer und die Bedingungen dieser Garantie werden dem Käufer vor dem Kauf schriftlich mitgeteilt und sind im Kaufvertrag festgehalten.</p>",
+    "terms.s4.title":"Reparaturen und Wartung",
+    "terms.s4.body":"<p>Für Reparaturen und Wartungsarbeiten holen wir, wo möglich, vorab Ihre Zustimmung zu einem Kostenvoranschlag ein. Zusätzliche Arbeiten, die sich während der Ausführung als notwendig erweisen, besprechen wir soweit möglich vorher mit Ihnen.</p>",
+    "terms.s5.title":"Zahlung",
+    "terms.s5.body":"<p>Rechnungen sind innerhalb der auf der Rechnung angegebenen Frist zahlbar. Bei verspäteter Zahlung können gesetzliche Zinsen und eine Entschädigung berechnet werden.</p>",
+    "terms.s6.title":"Haftung",
+    "terms.s6.body":"<p>Unsere Haftung ist auf den unmittelbaren Schaden beschränkt, der direkt aus einem Verschulden unsererseits resultiert, und ist in jedem Fall auf den Betrag der betreffenden Rechnung begrenzt, außer bei Vorsatz oder grober Fahrlässigkeit.</p>",
+    "terms.s7.title":"Beschwerden",
+    "terms.s7.body":"<p>Beschwerden über erbrachte Dienstleistungen oder gelieferte Waren sind uns so schnell wie möglich, spätestens jedoch innerhalb der gesetzlichen Frist, schriftlich mitzuteilen.</p>",
+    "terms.s8.title":"Anwendbares Recht und zuständiges Gericht",
+    "terms.s8.body":"<p>Diese allgemeinen Geschäftsbedingungen unterliegen belgischem Recht. Bei Streitigkeiten sind ausschließlich die Gerichte des Gerichtsbezirks Ostflandern, Abteilung Gent, zuständig.</p>",
+    "disclaimer.title":"Haftungsausschluss",
+    "disclaimer.s1.title":"Inhalt der Website",
+    "disclaimer.s1.body":"<p>Die Informationen auf dieser Website dienen ausschließlich der Information. HERTLEER AUTOMOTIVE BV bemüht sich um korrekte und aktuelle Informationen, kann jedoch deren Richtigkeit, Vollständigkeit oder Aktualität nicht garantieren.</p>",
+    "disclaimer.s2.title":"Bestand und Abbildungen",
+    "disclaimer.s2.body":"<p>Gezeigte Fahrzeuge, Fotos und Verfügbarkeit sind unverbindlich. Spezifikationen, Kilometerstand und Preis eines bestimmten Fahrzeugs werden erst nach schriftlicher Bestätigung verbindlich.</p>",
+    "disclaimer.s3.title":"Links zu Dritten",
+    "disclaimer.s3.body":"<p>Diese Website kann Links zu Websites Dritter enthalten. HERTLEER AUTOMOTIVE BV hat keine Kontrolle über den Inhalt dieser externen Websites und übernimmt hierfür keine Verantwortung.</p>",
+    "disclaimer.s4.title":"Geistiges Eigentum",
+    "disclaimer.s4.body":"<p>Der Inhalt dieser Website, einschließlich Texte, Fotos und Logos, ist urheberrechtlich geschützt und darf nicht ohne vorherige schriftliche Zustimmung verwendet werden.</p>",
+    "disclaimer.s5.title":"Haftung",
+    "disclaimer.s5.body":"<p>HERTLEER AUTOMOTIVE BV haftet nicht für Schäden, die aus der Nutzung dieser Website oder der Unmöglichkeit, sie aufzurufen, entstehen.</p>"
+  }
+};
+
+let currentLang = 'nl';
+
+function applyLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('langBtnLabel').textContent = lang.toUpperCase();
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const str = DICT[lang][key];
+    if(str !== undefined) el.innerHTML = str;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const str = DICT[lang][key];
+    if(str !== undefined) el.setAttribute('placeholder', str.replace(/&amp;/g,'&'));
+  });
+
+  document.querySelectorAll('.lang-menu button').forEach(btn => {
+    btn.setAttribute('aria-current', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
+  });
+}
+
+// header dropdown
+const langBtn = document.getElementById('langBtn');
+const langMenu = document.getElementById('langMenu');
+langBtn.addEventListener('click', () => {
+  const open = langMenu.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.addEventListener('click', (e) => {
+  if(!langBtn.contains(e.target) && !langMenu.contains(e.target)){
+    langMenu.classList.remove('open');
+    langBtn.setAttribute('aria-expanded','false');
+  }
+});
+langMenu.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyLang(btn.getAttribute('data-lang'));
+    langMenu.classList.remove('open');
+  });
+});
+
+// mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+if(menuToggle && mobileNav){
+  menuToggle.addEventListener('click', () => {
+    const willOpen = mobileNav.hasAttribute('hidden');
+    if(willOpen){ mobileNav.removeAttribute('hidden'); }
+    else{ mobileNav.setAttribute('hidden',''); }
+    menuToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.setAttribute('hidden','');
+      menuToggle.setAttribute('aria-expanded','false');
+    });
+  });
+}
+
+// modal (only wired up if this page includes the modal markup)
+const overlay = document.getElementById('langModalOverlay');
+if(overlay){
+  document.querySelectorAll('.lang-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lang-option').forEach(b => b.style.borderColor = 'var(--border)');
+      btn.style.borderColor = 'var(--accent)';
+      applyLang(btn.getAttribute('data-lang'));
+    });
+  });
+  const modalContinue = document.getElementById('modalContinue');
+  if(modalContinue) modalContinue.addEventListener('click', () => overlay.setAttribute('hidden',''));
+}
+
+// init
+applyLang('nl');
+
+</script>
+
+</body>
+</html>
